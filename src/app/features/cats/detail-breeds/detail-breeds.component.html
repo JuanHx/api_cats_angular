@@ -1,0 +1,195 @@
+<!-- Modal Backdrop -->
+<div *ngIf="isOpen" class="modal-backdrop fade show" (click)="closeModal()"></div>
+
+<!-- Modal -->
+<div *ngIf="isOpen" class="modal fade show d-block" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+    <div class="modal-content border-0 shadow-lg">
+
+      <!-- Modal Header -->
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">
+          <i class="bi bi-cat me-2"></i>
+          {{ breed?.name || 'Detalles de la Raza' }}
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeModal()"></button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body p-0">
+
+        <!-- Loading State -->
+        <div *ngIf="loading" class="text-center py-5">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Cargando...</span>
+          </div>
+          <p class="mt-3 text-muted">Cargando detalles de la raza...</p>
+        </div>
+
+        <!-- Error State -->
+        <div *ngIf="error" class="alert alert-danger m-3" role="alert">
+          <i class="bi bi-exclamation-triangle me-2"></i>
+          <strong>Error:</strong> {{ error }}
+        </div>
+
+        <!-- Content -->
+        <div *ngIf="!loading && !error && breed" class="row g-0">
+
+          <!-- Image Carousel -->
+          <div class="col-12">
+            <div class="position-relative">
+              <!-- Main Image -->
+              <div class="carousel-main" style="height: 400px; background: #f8f9fa;">
+                <img
+                  *ngIf="breed.images && breed.images.length > 0"
+                  [src]="breed.images[currentImageIndex]?.url || 'assets/sin-imagen.svg'"
+                  [alt]="breed.name"
+                  class="w-100 h-100 object-fit-cover"
+                  (error)="onImageError($event)"
+                />
+                <div *ngIf="!breed.images || breed.images.length === 0" class="d-flex align-items-center justify-content-center h-100">
+                  <div class="text-center text-muted">
+                    <i class="bi bi-image display-1"></i>
+                    <p class="mt-2">No hay imágenes disponibles</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Carousel Controls -->
+              <div *ngIf="breed.images && breed.images.length > 1" class="position-absolute top-50 start-0 translate-middle-y">
+                <button
+                  class="btn btn-light btn-sm rounded-circle shadow-sm"
+                  (click)="previousImage()"
+                  style="width: 40px; height: 40px;"
+                >
+                  <i class="bi bi-chevron-left"></i>
+                </button>
+              </div>
+
+              <div *ngIf="breed.images && breed.images.length > 1" class="position-absolute top-50 end-0 translate-middle-y">
+                <button
+                  class="btn btn-light btn-sm rounded-circle shadow-sm"
+                  (click)="nextImage()"
+                  style="width: 40px; height: 40px;"
+                >
+                  <i class="bi bi-chevron-right"></i>
+                </button>
+              </div>
+
+              <!-- Image Counter -->
+              <div *ngIf="breed.images && breed.images.length > 1" class="position-absolute bottom-0 start-0 m-3">
+                <span class="badge bg-dark bg-opacity-75">
+                  {{ currentImageIndex + 1 }} / {{ breed.images.length }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Thumbnail Navigation -->
+            <div *ngIf="breed.images && breed.images.length > 1" class="p-3 border-top">
+              <div class="d-flex gap-2 overflow-auto">
+                <div
+                  *ngFor="let image of breed.images; let i = index"
+                  class="thumbnail-item"
+                  [class.active]="i === currentImageIndex"
+                  (click)="goToImage(i)"
+                >
+                  <img
+                    [src]="image.url"
+                    [alt]="breed.name"
+                    class="thumbnail-img"
+                    (error)="onImageError($event)"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Breed Information -->
+          <div class="col-12">
+            <div class="p-4">
+              <h3 class="fw-bold text-primary mb-3">{{ breed.name }}</h3>
+
+              <!-- Description -->
+              <div class="mb-4">
+                <h6 class="fw-semibold mb-2">
+                  <i class="bi bi-info-circle me-2"></i>
+                  Descripción
+                </h6>
+                <p class="text-muted" *ngIf="breed.description">
+                  {{ breed.description }}
+                </p>
+                <p class="text-muted fst-italic" *ngIf="!breed.description">
+                  No hay descripción disponible
+                </p>
+              </div>
+
+              <!-- Characteristics -->
+              <div class="mb-4">
+                <h6 class="fw-semibold mb-2">
+                  <i class="bi bi-list-check me-2"></i>
+                  Características
+                </h6>
+                <div class="row g-3">
+                  <div class="col-md-6 col-lg-3">
+                    <small class="text-muted d-block">Origen</small>
+                    <span class="fw-semibold">{{ breed.origin || 'N/A' }}</span>
+                  </div>
+                  <div class="col-md-6 col-lg-3">
+                    <small class="text-muted d-block">Esperanza de Vida</small>
+                    <span class="fw-semibold">{{ breed.life_span || 'N/A' }} años</span>
+                  </div>
+                  <div class="col-md-6 col-lg-3">
+                    <small class="text-muted d-block">Peso (Imperial)</small>
+                    <span class="fw-semibold">{{ breed.weight?.imperial || 'N/A' }} lbs</span>
+                  </div>
+                  <div class="col-md-6 col-lg-3">
+                    <small class="text-muted d-block">Peso (Métrico)</small>
+                    <span class="fw-semibold">{{ breed.weight?.metric || 'N/A' }} kg</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Temperament -->
+              <div class="mb-4" *ngIf="breed.temperament">
+                <h6 class="fw-semibold mb-2">
+                  <i class="bi bi-heart me-2"></i>
+                  Temperamento
+                </h6>
+                <div class="d-flex flex-wrap gap-1">
+                  <span
+                    *ngFor="let trait of breed.temperament.split(', ')"
+                    class="badge bg-light text-dark border"
+                  >
+                    {{ trait.trim() }}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Wikipedia Link -->
+              <div class="mb-3">
+                <a
+                  [href]="getWikipediaUrl(breed.wikipedia_url)"
+                  target="_blank"
+                  class="btn btn-outline-primary w-100"
+                >
+                  <i class="bi bi-wikipedia me-2"></i>
+                  Ver en Wikipedia
+                </a>
+              </div>
+
+              <!-- Close Button -->
+              <button
+                type="button"
+                class="btn btn-secondary w-100"
+                (click)="closeModal()"
+              >
+                <i class="bi bi-x-circle me-2"></i>
+                Cerrar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,221 @@
+<div class="min-vh-100 bg-light">
+  <app-nav-bar [title]="'Mi Perfil'"></app-nav-bar>
+
+  <div class="container py-5">
+    <div class="row">
+      <div class="col-12">
+        <div class="card shadow-sm border-0 mb-4">
+          <div class="card-body p-4">
+            <h2 class="card-title text-primary mb-3">
+              <i class="bi bi-person-circle me-2"></i>
+              Información del Usuario
+            </h2>
+            <p class="card-text text-muted">
+              Gestiona tu perfil y configuración personal
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+      <p class="mt-3 text-muted">Cargando información del perfil...</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error" class="alert alert-danger" role="alert">
+      <i class="bi bi-exclamation-triangle me-2"></i>
+      <strong>Error:</strong> {{ error }}
+    </div>
+
+    <!-- User Information -->
+    <div *ngIf="!loading && !error && userInfo" class="row g-4">
+
+      <!-- Profile Header -->
+      <div class="col-12">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <div class="row align-items-center">
+              <div class="col-auto">
+                <div class="profile-avatar">
+                  <i class="bi bi-person-fill display-1 text-primary"></i>
+                </div>
+              </div>
+              <div class="col">
+                <h3 class="fw-bold mb-1">{{ userInfo.nombre }}</h3>
+                <p class="text-muted mb-2">{{ userInfo.correo }}</p>
+                <div class="d-flex gap-2">
+                  <span class="badge bg-success">{{ userInfo.estado }}</span>
+                  <span class="badge bg-primary">{{ userInfo.rol }}</span>
+                </div>
+              </div>
+              <div class="col-auto">
+                <button class="btn btn-outline-danger" (click)="logout()">
+                  <i class="bi bi-box-arrow-right me-2"></i>
+                  Cerrar Sesión
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Details -->
+      <div class="col-lg-8">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-header bg-white">
+            <h5 class="card-title mb-0">
+              <i class="bi bi-info-circle me-2"></i>
+              Información Personal
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label text-muted">ID de Usuario</label>
+                <p class="fw-semibold">{{ userInfo.id }}</p>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-muted">Fecha de Registro</label>
+                <p class="fw-semibold">{{ formatDate(userInfo.fechaRegistro) }}</p>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-muted">Último Acceso</label>
+                <p class="fw-semibold">{{ formatDate(userInfo.ultimoAcceso) }}</p>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-muted">Estado de Cuenta</label>
+                <p class="fw-semibold">
+                  <span class="badge bg-success">{{ userInfo.estado }}</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistics -->
+      <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-header bg-white">
+            <h5 class="card-title mb-0">
+              <i class="bi bi-graph-up me-2"></i>
+              Estadísticas
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-12">
+                <div class="stat-item">
+                  <div class="stat-icon bg-primary">
+                    <i class="bi bi-door-open text-white"></i>
+                  </div>
+                  <div class="stat-content">
+                    <h6 class="stat-value">{{ userInfo.estadisticas.sesionesIniciadas }}</h6>
+                    <small class="text-muted">Sesiones Iniciadas</small>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="stat-item">
+                  <div class="stat-icon bg-success">
+                    <i class="bi bi-cat text-white"></i>
+                  </div>
+                  <div class="stat-content">
+                    <h6 class="stat-value">{{ userInfo.estadisticas.razasExploradas }}</h6>
+                    <small class="text-muted">Razas Exploradas</small>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="stat-item">
+                  <div class="stat-icon bg-warning">
+                    <i class="bi bi-heart text-white"></i>
+                  </div>
+                  <div class="stat-content">
+                    <h6 class="stat-value">{{ userInfo.estadisticas.favoritos }}</h6>
+                    <small class="text-muted">Favoritos</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preferences -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-white">
+            <h5 class="card-title mb-0">
+              <i class="bi bi-gear me-2"></i>
+              Preferencias
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label text-muted">Tema</label>
+                <p class="fw-semibold">{{ userInfo.preferencias.tema }}</p>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-muted">Idioma</label>
+                <p class="fw-semibold">{{ userInfo.preferencias.idioma }}</p>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-muted">Notificaciones</label>
+                <p class="fw-semibold">
+                  <span class="badge" [class]="userInfo.preferencias.notificaciones ? 'bg-success' : 'bg-secondary'">
+                    {{ userInfo.preferencias.notificaciones ? 'Activadas' : 'Desactivadas' }}
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Token Information -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-white">
+            <h5 class="card-title mb-0">
+              <i class="bi bi-shield-check me-2"></i>
+              Información del Token
+            </h5>
+          </div>
+          <div class="card-body">
+            <div *ngIf="getTokenInfo(); else noToken" class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label text-muted">Emitido</label>
+                <p class="fw-semibold small">{{ formatDate(getTokenInfo().emitido) }}</p>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-muted">Expira</label>
+                <p class="fw-semibold small">{{ formatDate(getTokenInfo().expiracion) }}</p>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-muted">Issuer</label>
+                <p class="fw-semibold small">{{ getTokenInfo().issuer }}</p>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-muted">Subject</label>
+                <p class="fw-semibold small">{{ getTokenInfo().subject }}</p>
+              </div>
+            </div>
+            <ng-template #noToken>
+              <div class="text-center text-muted">
+                <i class="bi bi-exclamation-triangle display-4"></i>
+                <p class="mt-2">No hay información del token disponible</p>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

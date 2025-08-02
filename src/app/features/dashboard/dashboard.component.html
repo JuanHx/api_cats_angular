@@ -1,0 +1,78 @@
+<div class="min-vh-100 bg-light">
+  <app-nav-bar [title]="'Dashboard'"></app-nav-bar>
+
+  <div class="container py-5">
+    <div class="row">
+      <div class="col-12">
+        <div class="card shadow-sm border-0 mb-4">
+          <div class="card-body p-4">
+            <h2 class="card-title text-primary mb-3">¡Bienvenido!</h2>
+            <p class="card-text text-muted mb-3">
+              Has iniciado sesión correctamente. Tu token está siendo usado
+              automáticamente en todas las peticiones HTTP.
+            </p>
+            <div class="alert alert-info" role="alert">
+              <i class="bi bi-info-circle me-2"></i>
+              <strong>Estado:</strong> Autenticado y conectado al sistema
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-12">
+        <div class="card shadow-sm border-0">
+          <div class="card-body p-4">
+            <h3 class="card-title mb-4">Acciones Disponibles</h3>
+            <div class="row g-3">
+              <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 bg-light">
+                  <div class="card-body text-center">
+                    <i class="bi bi-cat display-4 text-primary mb-3"></i>
+                    <h5 class="card-title">Ver Gatos</h5>
+                    <p class="card-text text-muted">
+                      Explora la API de gatos con autenticación automática
+                    </p>
+                    <button (click)="goToCats()" class="btn btn-primary">
+                      Ir a Gatos
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 bg-light">
+                  <div class="card-body text-center">
+                    <i class="bi bi-shield-check display-4 text-success mb-3"></i>
+                    <h5 class="card-title">Estado de Token</h5>
+                    <p class="card-text text-muted">
+                      Verifica el estado de tu autenticación
+                    </p>
+                    <button (click)="checkTokenStatus()" class="btn btn-success">
+                      Verificar Token
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 bg-light">
+                  <div class="card-body text-center">
+                    <i class="bi bi-gear display-4 text-warning mb-3"></i>
+                    <h5 class="card-title">Configuración</h5>
+                    <p class="card-text text-muted">
+                      Ajusta las preferencias de tu cuenta
+                    </p>
+                    <button (click)="goToProfile()" class="btn btn-warning">
+                      <i class="bi bi-person-circle me-2"></i>
+                      Mi Perfil
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

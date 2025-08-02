@@ -1,0 +1,150 @@
+/* Modal Backdrop */
+.modal-backdrop {
+  z-index: 1040;
+}
+
+/* Modal */
+.modal {
+  z-index: 1050;
+}
+
+.modal-xl {
+  max-width: 900px;
+}
+
+/* Carousel Styles */
+.carousel-main {
+  position: relative;
+  overflow: hidden;
+}
+
+.object-fit-cover {
+  object-fit: cover;
+}
+
+/* Carousel Controls */
+.btn-light {
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-light:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: scale(1.1);
+}
+
+/* Thumbnail Navigation */
+.thumbnail-item {
+  width: 80px;
+  height: 60px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.thumbnail-item:hover {
+  transform: scale(1.05);
+  border-color: #0d6efd;
+}
+
+.thumbnail-item.active {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.25);
+}
+
+.thumbnail-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Badge Styles */
+.badge {
+  font-size: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+
+/* Temperament Badges */
+.badge.bg-light {
+  background-color: #f8f9fa !important;
+  color: #495057 !important;
+  border: 1px solid #dee2e6 !important;
+}
+
+/* Modal Content */
+.modal-content {
+  border-radius: 12px;
+}
+
+.modal-header {
+  border-radius: 12px 12px 0 0;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .modal-xl {
+    max-width: 95vw;
+  }
+
+  .carousel-main {
+    height: 300px !important;
+  }
+
+  .thumbnail-item {
+    width: 60px;
+    height: 45px;
+  }
+}
+
+@media (max-width: 768px) {
+  .carousel-main {
+    height: 250px !important;
+  }
+
+  .modal-body {
+    padding: 1rem;
+  }
+
+  .thumbnail-item {
+    width: 50px;
+    height: 40px;
+  }
+}
+
+/* Animation for modal */
+.modal.fade.show {
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Scrollbar for thumbnails */
+.overflow-auto::-webkit-scrollbar {
+  height: 6px;
+}
+
+.overflow-auto::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.overflow-auto::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.overflow-auto::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
